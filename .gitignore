@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+evals/results/
+logs/
+.cache/
+state/
+frontend/node_modules/
+data/csv/
+data/txt/

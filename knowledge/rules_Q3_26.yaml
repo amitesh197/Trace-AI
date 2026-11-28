@@ -1,0 +1,227 @@
+# Business rules for the Q3'26 call plan, one entry per rule, each with a detailed explanation and an example.
+# Add a new file per quarter (e.g. rules_Q4_26.yaml) when rules change, then run:
+#   python scripts/build_knowledge_base.py
+# teams: the selling divisions a rule applies to, or [ALL].
+quarter: Q3'26
+rules:
+- id: q326-pipeline
+  stage: OVERVIEW
+  rule: PIPELINE
+  teams:
+  - ALL
+  title: Q3'26 call plan pipeline order
+  text: 'iConnect call plan files land in lnd_iconnect_call_plan_hcp and lnd_iconnect_call_plan_account, which are never changed,
+    and are copied to the stg tables. HCPs (PROF) and accounts (ACCT) are combined into inp_cppa_srchb_univ. The alignment
+    refresh produces pre_proc and proc. Forced inserts and deletes produce post_proc, where three input rules run in place:
+    customer status, specialty include/exclude and the 200-SI Kaiser affiliation exclusion. The result, mstr_cppa_srchb_univ,
+    is shown to reps in the JCPM UI. During the JCPM refinement window reps add, drop and change customers; the result arrives
+    as iconnect_cp_out (never changed). Six output rules then run in place on iconnect_final_call_plan_out: ITCI exclusion,
+    invalid Veeva, Caplyta HCP tier, ONC VSAP removal, IMM Derm mirroring and the under-capacity flag.
+
+    '
+  detail: 'The quarter''s call plan moves through four phases. Input processing turns the iConnect files into the universe
+    reps see: landing and staging copies, the combined input universe, the alignment refresh, forced inserts and deletes,
+    and three input rules. The JCPM refinement window lets reps add, drop and re-target customers. Output processing then
+    applies six rules before the final iConnect Output is sent. Every table between those steps is kept, so any customer can
+    be traced step by step.'
+  example: HCP 12345678 arrives in lnd_iconnect_call_plan_hcp for 106-NR-1234567, survives the alignment refresh and input
+    rules, appears in the JCPM UI, is kept by the rep, and is removed at output processing by the Caplyta tier rule. Tracing
+    all nine tables shows exactly where and why.
+- id: q326-alignment
+  stage: INPUT
+  rule: ALIGNMENT_REFRESH
+  teams:
+  - ALL
+  title: Alignment refresh
+  text: 'mstr_cust_terr_zip lists every customer-territory pair (jnj_id, territory) valid for the quarter. Any pair in the
+    input universe that is not in this table is removed during the alignment refresh, before the JCPM window.
+
+    '
+  detail: Each quarter mstr_cust_terr_zip lists the customer-territory pairs that are valid for the new alignment. During
+    the alignment refresh every pair in the input universe is compared with this list. Pairs that are no longer valid (for
+    example after a ZIP realignment or a territory change) are removed before the universe reaches the JCPM UI. Customers
+    can still be added back by a rep during the window.
+  example: iConnect sends HCP 23456789 for 106-TD-1234567, but the realignment moved that HCP's ZIP to another territory,
+    so the pair is not in mstr_cust_terr_zip. The record is dropped at the alignment refresh and is not in pre_proc_cppa_srchb_univ.
+- id: q326-forced
+  stage: INPUT
+  rule: FORCED_INSERT_DELETE
+  teams:
+  - ALL
+  title: Forced inserts and deletes
+  text: 'lnd_ce_forced_ins lists customer-territory pairs that must be inserted even if iConnect did not send them; lnd_ce_forced_del
+    lists pairs that must be deleted. Both are applied to the processed universe to build post_proc.
+
+    '
+  detail: Client teams can request exceptions. A pair listed in lnd_ce_forced_ins is inserted into the universe even if iConnect
+    did not send it, copying the customer's attributes and setting it as a target for all team products. A pair in lnd_ce_forced_del
+    is removed. Both lists are applied before the three input rules, so a forced insert can still be removed later by a rule
+    (for example a retired HCP).
+  example: HCP 50698408 was sent by iConnect for 250-OI-1015632 only, but the client asked for it in 250-OH-1278510. The pair
+    is in lnd_ce_forced_ins, so it is inserted, survives every later rule and is on the final output.
+- id: q326-status
+  stage: INPUT
+  rule: CUSTOMER_STATUS
+  teams:
+  - ALL
+  title: Customer status rule
+  text: 'HCPs (acct_typ PROF) with customer status INACTV, RETRD or DEAD are removed from post_proc. Accounts (ACCT) are never
+    removed by this rule, whatever their status.
+
+    '
+  detail: Only HCPs (acct_typ PROF) are checked. An HCP whose customer_status is INACTV (inactive), RETRD (retired) or DEAD
+    is removed from the processed universe. Accounts (acct_typ ACCT) keep their place whatever their status, because institutions
+    can stay valid customers even when flagged inactive.
+  example: HCP 34567890 in 200-SA has status RETRD, so the record is removed from post_proc. Account 45678901 in 250-RS has
+    status INACTV but is an account, so it stays.
+- id: q326-spec
+  stage: INPUT
+  rule: SPECIALTY
+  teams:
+  - ALL
+  title: Specialty include and exclude rules
+  text: 'Teams can have a specialty inclusion (INCL) or exclusion (EXCL) list in spec_incl_excl. For an INCL team, an HCP
+    is removed unless its primary or secondary specialty is on the list. For an EXCL team, an HCP is removed if its primary
+    or secondary specialty is on the list. Only HCPs are checked; accounts are not affected.
+
+    '
+  detail: Some teams only call on certain specialties. An inclusion list (INCL) keeps an HCP only if its primary or secondary
+    specialty is on the list. An exclusion list (EXCL) removes an HCP if either specialty is on it. Accounts are not checked.
+    Each team's list is in spec_incl_excl.
+  example: 106-PI uses an INCL list of PSY, NP, PA and NEU. An HCP with primary FM and secondary IM matches neither, so it
+    is removed. 250-SU uses an EXCL list of PED and DER; an ONC HCP with secondary PED is removed.
+- id: q326-kaiser
+  stage: INPUT
+  rule: KAISER_AFFILIATION
+  teams:
+  - 200-SI
+  title: 200-SI IMAAVY Kaiser affiliation exclusion
+  text: 'For HCPs in 200-SI (IMAAVY), all affiliations are looked up in jnj_affiliation. If any affiliated account name contains
+    KAISER (case-insensitive, e.g. Kaiser Permanente), the HCP is removed. The rule does not apply to any other team.
+
+    '
+  detail: For IMAAVY in 200-SI only, HCPs affiliated with Kaiser accounts are excluded. Every affiliation of the HCP in jnj_affiliation
+    is checked, and any account name containing KAISER (in any letter case) triggers the exclusion. HCPs in every other team
+    are unaffected, even with the same affiliation.
+  example: HCP 56789012 in 200-SI is affiliated with KAISER PERMANENTE, so it is removed. A 200-SG HCP affiliated with Kaiser
+    Foundation Hospital stays, because the rule only applies to 200-SI.
+- id: q326-jcpm
+  stage: JCPM
+  rule: JCPM_WINDOW
+  teams:
+  - ALL
+  title: JCPM refinement window
+  text: 'During the JCPM refinement window reps can add customers (including customers aligned to another territory), drop
+    customers, change the target flag (TRUE target, FALSE non-target) and change the sales direction (the products to promote,
+    joined with semicolons). Changes are visible by comparing mstr_cppa_srchb_univ with iconnect_cp_out.
+
+    '
+  detail: During the JCPM refinement window reps review the universe in the JCPM UI and can add customers (including ones
+    aligned elsewhere), drop customers, switch the target flag, and change the sales direction (the products to promote).
+    The result comes back as iconnect_cp_out; comparing it with mstr_cppa_srchb_univ shows every rep change.
+  example: A rep adds HCP 69772426 to 200-GS-6160088 and flips another HCP from target to non-target. Both changes appear
+    in iconnect_cp_out; the add can still be removed at output processing, for example if the HCP has no valid Veeva ID.
+- id: q326-itci
+  stage: OUTPUT
+  rule: ITCI_EXCLUSION
+  teams:
+  - 106-NA
+  - 106-NB
+  - 106-NR
+  title: ITCI HCP exclusion
+  text: 'HCPs (PROF) in 106-NA, 106-NB and 106-NR whose jnj_id is in itci_jnj_exclusion are removed from the final iConnect
+    Output. HCPs on the list in other teams are not affected.
+
+    '
+  detail: The ITCI HCP exclusion list removes listed HCPs from the three Caplyta teams, 106-NA, 106-NB and 106-NR, at output
+    processing. The same HCP stays on other teams' plans.
+  example: HCP 37282065 is on itci_jnj_exclusion and is a target in 106-NA, so it is removed from the final output for 106-NA.
+    If it were also on 106-PI's plan, that record would stay.
+- id: q326-veeva
+  stage: OUTPUT
+  rule: INVALID_VEEVA
+  teams:
+  - ALL
+  title: Invalid Veeva removal
+  text: 'Every record whose jnj_id has no valid Veeva ID in mstr_jcpm_employee_veeva is removed from the final iConnect Output,
+    for HCPs and accounts in every team.
+
+    '
+  detail: A record can only be executed in Veeva if the customer has a valid Veeva ID. Any record whose jnj_id is missing
+    from mstr_jcpm_employee_veeva is removed from the final output, in every team, for HCPs and accounts alike. This is the
+    most common reason a rep's add disappears.
+  example: A rep adds HCP 18512886 to 200-GS-1082869 in the window. The HCP has no row in mstr_jcpm_employee_veeva, so the
+    record is removed at output processing even though the rep added it.
+- id: q326-caplyta
+  stage: OUTPUT
+  rule: CAPLYTA_HCP_TIER
+  teams:
+  - 106-NA
+  - 106-NB
+  - 106-NR
+  title: ITCI Caplyta HCP tier rule (NSS vs NSR)
+  text: 'NSS is 106-NA and 106-NB; NSR is 106-NR. For HCPs that are targets in both NSS and NSR, the tier in caplyta_hcp_tier
+    decides which record stays. Tiers 1 to 3 keep the NSS record and the NSR record is removed. Tiers 4 to 6 keep the NSR
+    record and the NSS record(s) are removed. Non-targets and HCPs with no tier are not affected.
+
+    '
+  detail: 'The Caplyta tier rule resolves dual coverage between NSS (106-NA, 106-NB) and NSR (106-NR). It only applies when
+    the HCP is a target in both. The tier in caplyta_hcp_tier decides: tiers 1-3 keep the NSS record and remove the NSR one;
+    tiers 4-6 keep NSR and remove the NSS record(s). Non-targets and HCPs without a tier are unaffected.'
+  example: HCP 93440859 is a target in 106-NA-1120453 (NSS) and 106-NR-1096029 (NSR) with tier 2, so the NSR record is removed
+    and the NSS record stays. With tier 5, the NSS record would be removed instead.
+- id: q326-vsap
+  stage: OUTPUT
+  rule: ONC_VSAP_REMOVAL
+  teams:
+  - 250-SO
+  - 250-SU
+  - 250-OH
+  - 250-OI
+  - 250-PT
+  - 250-OK
+  - 250-OL
+  - 250-RS
+  - 250-PL
+  - 250-AB
+  title: ONC VSAP territory removal
+  text: 'Every record in an ONC territory listed in onc_vsap_q326 is removed from the final iConnect Output, whatever the
+    customer.
+
+    '
+  detail: Some ONC territories are run as VSAP territories this quarter. Every record in a territory listed in onc_vsap_q326
+    is removed from the final output, whoever the customer is.
+  example: 250-SO-1234567 is on the VSAP list, so all its records, targets and non-targets alike, are removed at output processing.
+- id: q326-mirroring
+  stage: OUTPUT
+  rule: IMM_DERM_MIRRORING
+  teams:
+  - 200-SD
+  title: IMM Derm mirroring (200-SD)
+  text: 'imm_derm_mapping pairs each 200-SD base territory with a mirror territory. Base territories have 0 as the second-last
+    digit and the mirror is the same number with 8 (e.g. 200-SD-6814504 and 200-SD-6814584). A customer present in only one
+    territory of a pair is copied into the other, so both territories always hold the same customers.
+
+    '
+  detail: In 200-SD each base territory has a mirror territory with the same number except the second-last digit (0 for base,
+    8 for mirror). After the JCPM window, any customer in only one territory of a pair is copied into the other, so both always
+    cover the same customers. A drop in one territory is undone if the customer stays in the other.
+  example: HCP 64070141 is in base 200-SD-5997009 but not in mirror 200-SD-5997089, so it is copied into the mirror. If a
+    rep dropped it only from the mirror, mirroring would add it back.
+- id: q326-capacity
+  stage: OUTPUT
+  rule: UNDER_CAPACITY
+  teams:
+  - 106-NA
+  - 200-DO
+  - 250-OK
+  title: Under-capacity territories
+  text: 'under_capacity_terr sets a minimum number of distinct targets per territory for some teams. Territories below the
+    minimum on the final iConnect Output are highlighted in the output mail. No customer is added or dropped.
+
+    '
+  detail: Teams with a minimum number of targets per territory are listed in under_capacity_terr. After the output rules,
+    each territory's distinct targets are counted; territories below the minimum are highlighted in the output mail so the
+    team can act. No customer is added or dropped by this check.
+  example: 106-NA requires 36 targets. A 106-NA territory with 35 distinct targets on the final output is flagged as under
+    capacity; its records are unchanged.

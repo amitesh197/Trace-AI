@@ -1,0 +1,32 @@
+case_id,question,jnj_id,selling_div_code,territory,expected_stage,expected_rule,expected_outcome,kind
+TC01,Why is 29627908 not in 106-TD-1011747 in the JCPM UI?,29627908,106-TD,106-TD-1011747,INPUT,ALIGNMENT_REFRESH,Dropped: cust-terr not valid in mstr_cust_terr_zip,single
+TC02,Why was 36280738 removed from 200-RM-1119028?,36280738,200-RM,200-RM-1119028,INPUT,FORCED_DELETE,Dropped: listed in lnd_ce_forced_del,single
+TC03,Why is 50698408 in 250-OH-1278510 when iConnect never sent it?,50698408,250-OH,250-OH-1278510,INPUT,FORCED_INSERT,Added: listed in lnd_ce_forced_ins,single
+TC04,Why was 41654173 dropped from 200-SA-1009056?,41654173,200-SA,200-SA-1009056,INPUT,CUSTOMER_STATUS,Dropped: PROF with customer_status RETRD,single
+TC05,Why is inactive account 95725015 still in 250-RS-1142833?,95725015,250-RS,250-RS-1142833,NONE,CUSTOMER_STATUS,Kept: status rule applies to PROF only,single
+TC06,Why was 72412723 dropped from 106-PI-1223962?,72412723,106-PI,106-PI-1223962,INPUT,SPEC_INCL,Dropped: FM/IM not in 106-PI INCL list,single
+TC07,Why was 89428932 dropped from 250-SU-1199304?,89428932,250-SU,250-SU-1199304,INPUT,SPEC_EXCL,Dropped: secondary spec PED in 250-SU EXCL list,single
+TC08,Why was 32084751 dropped from 200-SI-1053136?,32084751,200-SI,200-SI-1053136,INPUT,KAISER_AFFILIATION,Dropped: 200-SI HCP affiliated with KAISER PERMANENTE,single
+TC09,50079218 is affiliated with Kaiser. Why is it still in 200-SG-1321649?,50079218,200-SG,200-SG-1321649,NONE,KAISER_AFFILIATION,Kept: Kaiser rule applies to 200-SI only,single
+TC10,Why is 92759380 missing from the final plan for 200-SG-1078072?,92759380,200-SG,200-SG-1078072,JCPM,REP_DROP,Dropped by the rep in the JCPM window,single
+TC11,Why is 71571331 now in 106-PR-1277356?,71571331,106-PR,106-PR-1277356,JCPM,REP_ADD,Added by the rep in the JCPM window,single
+TC12,The rep added 18512886 to 200-GS-1082869. Why is it not in the final plan?,18512886,200-GS,200-GS-1082869,OUTPUT,INVALID_VEEVA,"Added by rep, then dropped: no valid Veeva ID",single
+TC13,Why is 72466673 a non-target in 250-SU-1298557?,72466673,250-SU,250-SU-1298557,JCPM,REP_TARGET_CHANGE,Rep changed target flag TRUE -> FALSE,single
+TC14,Why did the sales direction for 44282217 in 106-PI-1053893 change?,44282217,106-PI,106-PI-1053893,JCPM,SALES_DIRECTION_CHANGE,Rep changed INVEGA SUSTENNA -> INVEGA SUSTENNA;CAPLYTA,single
+TC15,Why was 37282065 dropped from 106-NA-1090179?,37282065,106-NA,106-NA-1090179,OUTPUT,ITCI_EXCLUSION,Dropped: on ITCI exclusion list,single
+TC16,11207731 is on the ITCI list. Why is it still in 106-PI-1000556?,11207731,106-PI,106-PI-1000556,NONE,ITCI_EXCLUSION,Kept: ITCI exclusion applies to 106-NA/NB/NR only,single
+TC17,Why was 50077551 dropped from 200-GS-1025020?,50077551,200-GS,200-GS-1025020,OUTPUT,INVALID_VEEVA,Dropped: no valid Veeva ID,single
+TC18,Why was 93440859 dropped from 106-NR-1096029?,93440859,106-NR,106-NR-1096029,OUTPUT,CAPLYTA_HCP_TIER,"Dropped from NSR: target in NSS and NSR, tier 2",single
+TC19,Why is 93440859 still in 106-NA-1120453?,93440859,106-NA,106-NA-1120453,NONE,CAPLYTA_HCP_TIER,Kept in NSS: tier 2 keeps the NSS record,single
+TC20,Why was 42320305 dropped from 106-NB-1188420?,42320305,106-NB,106-NB-1188420,OUTPUT,CAPLYTA_HCP_TIER,"Dropped from NSS: target in NSS and NSR, tier 5",single
+TC21,89315618 is in both NSS and NSR. Why was nothing dropped from 106-NR-1225209?,89315618,106-NR,106-NR-1225209,NONE,CAPLYTA_HCP_TIER,Kept: NSR record is a non-target,single
+TC22,Why was 51004180 removed from 250-SO-1342843?,51004180,250-SO,250-SO-1342843,OUTPUT,ONC_VSAP_REMOVAL,Dropped: whole territory is an ONC VSAP,single
+TC23,Why is 64070141 in 200-SD-5997089?,64070141,200-SD,200-SD-5997089,OUTPUT,IMM_DERM_MIRRORING,Added: mirrored from its paired base territory,single
+TC24,Is territory 106-NA-1256996 under capacity?,,106-NA,106-NA-1256996,OUTPUT,UNDER_CAPACITY,"Flagged: 35 distinct targets, below capacity 36 (no add/drop)",single
+TC25,Is territory 200-DO-1137546 under capacity?,,200-DO,200-DO-1137546,OUTPUT,UNDER_CAPACITY,"Flagged: 43 distinct targets, below capacity 44 (no add/drop)",single
+TC26,Is territory 250-OK-1160237 under capacity?,,250-OK,250-OK-1160237,OUTPUT,UNDER_CAPACITY,"Flagged: 33 distinct targets, below capacity 34 (no add/drop)",single
+TC27,Why is 97502683 a target in 250-PL-1149887?,97502683,250-PL,250-PL-1149887,NONE,NONE,Kept as sent by iConnect: no rule or rep change affected it,single
+TC28,Why isn't 16367299 in 250-SU-1298547?,16367299,250-SU,250-SU-1298547,NONE,NOT_IN_ICONNECT,Never sent by iConnect for this team,single
+TC29,Why was Dr. Evelyn Marchetti dropped from the NA plan?,37282065,106-NA,106-NA-1090179,OUTPUT,ITCI_EXCLUSION,"Resolved by name, then dropped: on ITCI exclusion list",name
+TC30,Why was Dr. Daniel Okonkwo-Reyes moved?,58881732,106-PR,106-PR-1281002,NONE,CLARIFY,Two HCPs share this name in 106-PR: must ask which one,ambiguous_name
+TC31,"Why was 50077551 dropped from 200-GS-1025020? Also, why was 93440859 dropped from 106-NR-1096029?",50077551;93440859,,200-GS-1025020;106-NR-1096029,MULTI,INVALID_VEEVA;CAPLYTA_HCP_TIER,Two questions answered in one message,multi

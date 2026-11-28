@@ -1,0 +1,212 @@
+{
+  "quarter": "Q3'26",
+  "next_quarter": "Q4'26",
+  "therapeutic_areas": {
+    "106": "NS",
+    "200": "IMM",
+    "250": "ONC"
+  },
+  "teams_processed": {
+    "106-PI": "PA",
+    "106-KS": "A",
+    "106-TD": "PA",
+    "106-PR": "PA",
+    "106-KM": "A",
+    "106-NA": "P",
+    "106-NB": "P",
+    "106-NR": "P",
+    "200-SG": "PA",
+    "200-RM": "PA",
+    "200-SR": "PA",
+    "200-SD": "P",
+    "200-SB": "A",
+    "200-P2": "PA",
+    "200-SA": "PA",
+    "200-BM": "PA",
+    "200-DO": "PA",
+    "200-DI": "P",
+    "200-DS": "P",
+    "200-SI": "PA",
+    "200-GS": "PA",
+    "250-SO": "PA",
+    "250-SU": "PA",
+    "250-OH": "PA",
+    "250-OI": "PA",
+    "250-PT": "PA",
+    "250-OK": "P",
+    "250-OL": "P",
+    "250-RS": "PA",
+    "250-PL": "PA",
+    "250-AB": "A"
+  },
+  "teams_not_live": [
+    "106-PS"
+  ],
+  "products": {
+    "106-PI": [
+      "INVEGA SUSTENNA",
+      "INVEGA HAFYERA",
+      "INVEGA TRINZA",
+      "CAPLYTA"
+    ],
+    "106-KM": [
+      "IS_IT_IH",
+      "SPRAVATO"
+    ],
+    "106-KS": [
+      "SPRAVATO"
+    ],
+    "106-PS": [
+      "SPRAVATO"
+    ],
+    "106-TD": [
+      "SPRAVATO"
+    ],
+    "106-PR": [
+      "INVEGA SUSTENNA",
+      "INVEGA HAFYERA",
+      "INVEGA TRINZA",
+      "CAPLYTA",
+      "SYMTUZA"
+    ],
+    "106-NA": [
+      "CAPLYTA"
+    ],
+    "106-NB": [
+      "CAPLYTA"
+    ],
+    "106-NR": [
+      "CAPLYTA"
+    ],
+    "200-SG": [
+      "TREMFYA"
+    ],
+    "200-RM": [
+      "TREMFYA PSA"
+    ],
+    "200-SD": [
+      "TREMFYA"
+    ],
+    "200-SR": [
+      "TREMFYA PSA"
+    ],
+    "200-P2": [
+      "TREMFYA"
+    ],
+    "200-SA": [
+      "TREMFYA"
+    ],
+    "200-DO": [
+      "ICOTYDE",
+      "TREMFYA"
+    ],
+    "200-DI": [
+      "ICOTYDE"
+    ],
+    "200-DS": [
+      "ICOTYDE"
+    ],
+    "200-SI": [
+      "IMAAVY"
+    ],
+    "200-GS": [
+      "TREMFYA"
+    ],
+    "200-SB": [
+      "TREMFYA"
+    ],
+    "200-BM": [
+      "TREMFYA"
+    ],
+    "250-SU": [
+      "ERLEADA",
+      "INLEXZO"
+    ],
+    "250-SO": [
+      "ERLEADA",
+      "BALVERSA"
+    ],
+    "250-OH": [
+      "TECVAYLI",
+      "DARZALEX"
+    ],
+    "250-OI": [
+      "TALVEY",
+      "DARZALEX"
+    ],
+    "250-PT": [
+      "DARZALEX",
+      "TECVAYLI",
+      "TALVEY"
+    ],
+    "250-OK": [
+      "CARVYKTI"
+    ],
+    "250-OL": [
+      "RYBREVANT_LAZCLUZE"
+    ],
+    "250-PL": [
+      "RYBREVANT_LAZCLUZE"
+    ],
+    "250-RS": [
+      "ERLEADA",
+      "INLEXZO"
+    ],
+    "250-AB": [
+      "TECVAYLI",
+      "TALVEY"
+    ]
+  },
+  "capacity": {
+    "106-NA": 36,
+    "200-DO": 44,
+    "250-OK": 34
+  },
+  "nss_teams": [
+    "106-NA",
+    "106-NB"
+  ],
+  "nsr_teams": [
+    "106-NR"
+  ],
+  "seed": 2026,
+  "call_plan_start_dates_as_given": "106: 01/02/2027 and 04/02/2027; 200: 01/02/2027; 250: 07/02/2027 (to confirm)",
+  "jcpm_window": {
+    "days": 10,
+    "start": "2026-11-16",
+    "end": "2026-11-25",
+    "demo_home_territory": {
+      "106-KM": "106-KM-1738793",
+      "106-KS": "106-KS-7929952",
+      "106-NA": "106-NA-3224593",
+      "106-NB": "106-NB-6597096",
+      "106-NR": "106-NR-3563843",
+      "106-PI": "106-PI-3311502",
+      "106-PR": "106-PR-9648820",
+      "106-TD": "106-TD-1011747",
+      "200-BM": "200-BM-8304999",
+      "200-DI": "200-DI-5217068",
+      "200-DO": "200-DO-1248903",
+      "200-DS": "200-DS-7521949",
+      "200-GS": "200-GS-9248224",
+      "200-P2": "200-P2-9710266",
+      "200-RM": "200-RM-1186189",
+      "200-SA": "200-SA-6717740",
+      "200-SB": "200-SB-7959852",
+      "200-SD": "200-SD-3677005",
+      "200-SG": "200-SG-3666737",
+      "200-SI": "200-SI-3185614",
+      "200-SR": "200-SR-6640597",
+      "250-AB": "250-AB-4547023",
+      "250-OH": "250-OH-5861014",
+      "250-OI": "250-OI-5046352",
+      "250-OK": "250-OK-2793596",
+      "250-OL": "250-OL-1911145",
+      "250-PL": "250-PL-8465646",
+      "250-PT": "250-PT-1592806",
+      "250-RS": "250-RS-6133080",
+      "250-SO": "250-SO-2950617",
+      "250-SU": "250-SU-1695497"
+    }
+  }
+}
