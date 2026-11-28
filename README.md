@@ -1,8 +1,8 @@
-# TraceIQ
+# Trace AI
 
-**Team Slaygents · Clash of Agents 2026 · "Serving answers, not tickets."**
+**Team Slaygents · Clash of Agents 2026 ·**
 
-TraceIQ answers the question the ZS COR team gets every day during the JCPM window: *why was this HCP dropped, added or changed in the call plan?* AI agents trace the customer through every step of the Q3'26 pipeline, test each business rule against the data, and write the answer and a draft email in seconds instead of a one-day turnaround. Reps get their own site to ask directly, plan next quarter's changes and see who to target next; ZS analysts watch every question arrive live.
+Trace AI answers the question the ZS COR team gets every day during the JCPM window: *why was this HCP dropped, added or changed in the call plan?* AI agents trace the customer through every step of the Q3'26 pipeline, test each business rule against the data, and write the answer and a draft email in seconds instead of a one-day turnaround. Reps get their own site to ask directly, plan next quarter's changes and see who to target next; ZS analysts watch every question arrive live.
 
 > **Keep this repo private.** All data is synthetic, but the table names, teams, products and rules describe a real client pipeline. Never add real J&J or ZS data, and never commit API keys.
 
@@ -13,8 +13,8 @@ TraceIQ answers the question the ZS COR team gets every day during the JCPM wind
 1. **Install** Python 3.11 or 3.12. Node.js 20+ is only needed to change the websites.
 2. **Get the code and install:**
    ```powershell
-   git clone https://github.com/amitesh197/TraceIQ.git
-   cd TraceIQ
+   git clone https://github.com/amitesh197/Trace-AI.git
+   cd TraceAI
    python -m venv .venv
    .venv\Scripts\Activate.ps1
    pip install -r requirements.txt
